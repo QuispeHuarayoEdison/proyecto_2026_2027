@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Un Nuevo Amanecer 2027 — Para una Persona Especial</title>
+
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Dancing+Script:wght@700&family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css?v=51" />
+</head>
+
+<body>
+  <!-- Escenarios de fondo -->
+  <div id="bg-meadow" class="bg-layer active" aria-hidden="true">
+    <video id="meadow-video" autoplay muted loop playsinline preload="auto">
+      <source src="paisaje-animado.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div id="bg-cusco" class="bg-layer" aria-hidden="true"></div>
+  <div id="flash-overlay" aria-hidden="true"></div>
+
+  <!-- Canvas único para luciérnagas, faroles y fuegos artificiales -->
+  <canvas id="effects-canvas" aria-hidden="true"></canvas>
+
+  <!-- Reproductor de audio -->
+  <audio id="bg-music" loop preload="auto"></audio>
+
+  <!-- Widget flotante de música -->
+  <button id="music-widget" class="music-pill hidden" type="button" aria-label="Pausar o reanudar música">
+    <span class="eq-bars" aria-hidden="true">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </span>
+    <span id="music-text">♪ Sonando — Morat</span>
+  </button>
+
+  <!-- Contenedor principal -->
+  <main id="app">
+    <!-- ETAPA 1: Pantalla de Inicio -->
+    <section id="stage-1" class="stage active" aria-label="Inicio">
+      <div class="stage-1-content">
+        <p class="intro-eyebrow">Antes de que termine el 2026...</p>
+        <button id="btn-start" class="btn-capsule-gold" type="button">
+          Iniciar Magia ✨
+        </button>
+      </div>
+    </section>
+
+    <!-- ETAPA 2: Recorrido de Frases -->
+    <section id="stage-2" class="stage" aria-label="Recorrido de frases">
+      <div class="carousel-wrapper">
+        <article id="phrase-card" class="glass-card" aria-live="polite">
+          <div class="card-body">
+            <span id="phrase-tag" class="card-tag">GRATITUD</span>
+            <h1 id="phrase-title" class="card-title"></h1>
+            <p id="phrase-text" class="card-text"></p>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="phrase-progress-bar" class="progress-fill"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ETAPA 3: El Clímax -->
+    <section id="stage-3" class="stage" aria-label="Encender el 2027">
+      <article class="glass-card climax-card">
+        <div class="card-body">
+          <span class="card-tag">EL CIELO DE CUSCO AGUARDA</span>
+          <h2 class="card-title climax-title">
+            Piensa en un buen deseo para este nuevo año
+          </h2>
+          <button id="btn-ignite" class="btn-glow-gold" type="button">
+            Encender el 2027 ✨
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ETAPA 4: Gran Final en Cusco -->
+    <section id="stage-4" class="stage" aria-label="Gran Final en Cusco">
+      <div class="finale-scrim" aria-hidden="true"></div>
+
+      <div class="finale-content">
+        <h2 id="finale-title" class="finale-title"
+          style="font-family: 'Great Vibes', 'Dancing Script', cursive; color: #f5d061;">
+          Un 2027 lleno de luz para ti
+        </h2>
+        <p id="finale-dedication" class="finale-dedication"
+          style="font-family: 'Dancing Script', 'Cormorant Garamond', cursive;"></p>
+        <p id="finale-signature" class="finale-signature"></p>
+
+        <button id="btn-fireworks" class="btn-festive" type="button">
+          Encender Destellos ✨
+        </button>
+      </div>
+
+      <button id="btn-go-surprise" class="btn-surprise-nav" type="button">
+        ✨ Revelar Sorpresa Final
+      </button>
+
+      <button id="btn-restart" class="btn-restart" type="button">
+        ↻ Volver a vivir el recorrido
+      </button>
+    </section>
+
+    <!-- ETAPA 5: Cierre Sorpresa Final (Video Flor) -->
+    <section id="stage-5" class="stage stage-closing" aria-label="Sorpresa Final">
+      <video id="surprise-video" muted playsinline preload="auto"></video>
+      <video id="surprise-video-2" muted playsinline preload="auto"></video>
+
+      <button id="btn-open-surprise" class="btn-surprise-glass" type="button">
+        Toca para abrir tu sorpresa final
+      </button>
+
+      <div id="surprise-message" class="surprise-message" aria-live="polite">
+        <h2 class="surprise-title">Feliz Año Nuevo 2027</h2>
+        <p class="surprise-dedication">
+          Que este nuevo año florezca con cosas tan bonitas como tú
+        </p>
+        <p class="surprise-name">Medalis</p>
+      </div>
+
+      <button id="btn-back-cusco" class="btn-back-cusco" type="button">
+        ← Regresar al Mirador
+      </button>
+
+      <button id="btn-replay-surprise" class="btn-replay-surprise" type="button">
+        ↻ Reiniciar Secuencia
+      </button>
+    </section>
+  </main>
+
+  <script src="script.js?v=51"></script>
+</body>
+
+</html>
