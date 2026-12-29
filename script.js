@@ -109,6 +109,7 @@ let hasVisitedSurprise = false;
 let surpriseMsgTimeout = null;
 let currentVideoDeviceSrc = '';
 let hasSwitchedToVideo2 = false;
+let isSeekingLoop = false;
 
 /* ==========================================================================
    INICIALIZACIÓN
@@ -450,6 +451,10 @@ function bindEvents() {
     if (surpriseVideo.loop) {
       const t = surpriseVideo.currentTime;
       const d = surpriseVideo.duration;
+      if (isSeekingLoop) {
+        if (t < 0.5) isSeekingLoop = false;
+        return;
+      }
       if (t >= 2.0 && t < d - 1.2) {
         surpriseMessage.classList.add('visible');
       } else {
@@ -468,6 +473,7 @@ function bindEvents() {
   surpriseVideo2.addEventListener('ended', () => {
     if (currentStage !== 5) return;
     surpriseMessage.classList.remove('visible');
+    isSeekingLoop = true;
     surpriseVideo.loop = true;
     surpriseVideo.currentTime = 0;
     surpriseVideo.classList.add('visible');
