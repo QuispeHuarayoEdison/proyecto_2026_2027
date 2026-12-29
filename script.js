@@ -673,7 +673,7 @@ function buildFireflyTextTargets(text) {
   off.width = width;
   off.height = Math.max(180, Math.floor(height * 0.34));
 
-  const fontSize = Math.min(Math.max(width * 0.095, 38), 104);
+  const fontSize = Math.min(Math.max(width * 0.115, 42), 104);
   offCtx.font = `700 ${fontSize}px "Dancing Script", "Great Vibes", cursive`;
   offCtx.textAlign = 'center';
   offCtx.textBaseline = 'middle';
@@ -681,13 +681,13 @@ function buildFireflyTextTargets(text) {
   offCtx.fillText(text, off.width / 2, off.height / 2);
 
   const imgData = offCtx.getImageData(0, 0, off.width, off.height).data;
-  const step = width < 600 ? 4 : 3;
+  const step = width < 600 ? 2 : 3;
   const offsetY = Math.floor((height - off.height) / 2);
 
   for (let y = 0; y < off.height; y += step) {
     for (let x = 0; x < off.width; x += step) {
       const alpha = imgData[(y * off.width + x) * 4 + 3];
-      if (alpha > 110) {
+      if (alpha > 65) {
         textFireflies.push({
           x: Math.random() * width,
           y: height * (0.4 + Math.random() * 0.5),
@@ -774,7 +774,7 @@ function explodeTextFirework(cx, cy, text) {
   const offCtx = off.getContext('2d');
   off.width = width;
   off.height = Math.max(180, Math.floor(height * 0.3));
-  const fontSize = Math.min(Math.max(width * 0.088, 38), 100);
+  const fontSize = Math.min(Math.max(width * 0.11, 40), 100);
   offCtx.font = `700 ${fontSize}px "Dancing Script", "Great Vibes", cursive`;
   offCtx.textAlign = 'center';
   offCtx.textBaseline = 'middle';
@@ -782,13 +782,13 @@ function explodeTextFirework(cx, cy, text) {
   offCtx.fillText(text, off.width / 2, off.height / 2);
 
   const data = offCtx.getImageData(0, 0, off.width, off.height).data;
-  const step = width < 600 ? 3 : 2;
+  const step = 2;
   const offsetY = cy - off.height / 2;
   const holdUntil = performance.now() + 4200;
 
   for (let y = 0; y < off.height; y += step) {
     for (let x = 0; x < off.width; x += step) {
-      if (data[(y * off.width + x) * 4 + 3] > 70) {
+      if (data[(y * off.width + x) * 4 + 3] > 60) {
         starSparks.push({
           x,
           y: y + offsetY,
