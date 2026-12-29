@@ -298,7 +298,7 @@ body.stage-5-active #effects-canvas {
 #stage-2,
 #stage-3 {
   justify-content: center;
-  padding-top: clamp(70px, 14dvh, 140px);
+  padding-top: 0;
 }
 
 .carousel-wrapper {
@@ -597,16 +597,28 @@ body.stage-5-active #effects-canvas {
   color: var(--gold-light);
 }
 
+.btn-festive,
+.btn-surprise-nav,
+.btn-back-cusco,
+.btn-replay-surprise,
+.btn-restart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.2;
+}
+
 @media (max-width: 600px) {
   .btn-festive {
-    bottom: max(56px, calc(env(safe-area-inset-bottom) + 48px));
+    bottom: max(62px, calc(env(safe-area-inset-bottom) + 54px));
     min-height: 40px;
     padding: 8px 18px;
     font-size: 0.82rem;
   }
 
   .btn-surprise-nav {
-    bottom: max(104px, calc(env(safe-area-inset-bottom) + 96px));
+    bottom: max(116px, calc(env(safe-area-inset-bottom) + 108px));
     min-height: 40px;
     padding: 8px 18px;
     font-size: 0.82rem;

@@ -450,7 +450,7 @@ function bindEvents() {
     if (surpriseVideo.loop) {
       const t = surpriseVideo.currentTime;
       const d = surpriseVideo.duration;
-      if (t >= 1.8 && t < d - 1.0) {
+      if (t >= 2.0 && t < d - 1.2) {
         surpriseMessage.classList.add('visible');
       } else {
         surpriseMessage.classList.remove('visible');
@@ -467,6 +467,7 @@ function bindEvents() {
 
   surpriseVideo2.addEventListener('ended', () => {
     if (currentStage !== 5) return;
+    surpriseMessage.classList.remove('visible');
     surpriseVideo.loop = true;
     surpriseVideo.currentTime = 0;
     surpriseVideo.classList.add('visible');
