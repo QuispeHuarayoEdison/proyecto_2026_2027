@@ -673,8 +673,10 @@ function buildFireflyTextTargets(text) {
   off.width = width;
   off.height = Math.max(180, Math.floor(height * 0.34));
 
-  const fontSize = Math.min(Math.max(width * 0.115, 42), 104);
-  offCtx.font = `700 ${fontSize}px "Dancing Script", "Great Vibes", cursive`;
+  const fontSize = Math.min(Math.max(width * 0.105, 36), 104);
+  offCtx.font = width < 600
+    ? `700 ${fontSize}px "Playfair Display", Georgia, serif`
+    : `700 ${fontSize}px "Dancing Script", "Great Vibes", cursive`;
   offCtx.textAlign = 'center';
   offCtx.textBaseline = 'middle';
   offCtx.fillStyle = '#FFFFFF';
@@ -774,8 +776,10 @@ function explodeTextFirework(cx, cy, text) {
   const offCtx = off.getContext('2d');
   off.width = width;
   off.height = Math.max(180, Math.floor(height * 0.3));
-  const fontSize = Math.min(Math.max(width * 0.11, 40), 100);
-  offCtx.font = `700 ${fontSize}px "Dancing Script", "Great Vibes", cursive`;
+  const fontSize = Math.min(Math.max(width * 0.105, 36), 100);
+  offCtx.font = width < 600
+    ? `700 ${fontSize}px "Playfair Display", Georgia, serif`
+    : `700 ${fontSize}px "Dancing Script", "Great Vibes", cursive`;
   offCtx.textAlign = 'center';
   offCtx.textBaseline = 'middle';
   offCtx.fillStyle = '#FFFFFF';
