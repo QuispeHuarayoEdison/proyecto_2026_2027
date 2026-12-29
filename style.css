@@ -611,14 +611,14 @@ body.stage-5-active #effects-canvas {
 
 @media (max-width: 600px) {
   .btn-festive {
-    bottom: max(62px, calc(env(safe-area-inset-bottom) + 54px));
+    bottom: 62px !important;
     min-height: 40px;
     padding: 8px 18px;
     font-size: 0.82rem;
   }
 
   .btn-surprise-nav {
-    bottom: max(116px, calc(env(safe-area-inset-bottom) + 108px));
+    bottom: 122px !important;
     min-height: 40px;
     padding: 8px 18px;
     font-size: 0.82rem;
